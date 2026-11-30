@@ -15,9 +15,9 @@ DOMAINE = "https://desouches-orthodontie-aix.com"
 def empreinte(chemin):
     """Hachage court du contenu d'un asset.
 
-    Vercel sert /assets/ en Cache-Control immutable pendant un an. Sans cette
-    empreinte dans l'URL, un visiteur déjà venu garderait l'ancien CSS ou JS
-    et ne verrait jamais les corrections."""
+    Les navigateurs gardent /assets/ en cache. Sans cette empreinte dans
+    l'URL, un visiteur déjà venu garderait l'ancien CSS ou JS et ne verrait
+    jamais les corrections."""
     with open(os.path.join(RACINE, chemin), "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()[:8]
 

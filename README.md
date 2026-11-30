@@ -137,6 +137,33 @@ Requêtes visées, une page par intention : orthodontiste Aix-en-Provence · ali
 Aix-en-Provence · Invisalign Aix · orthodontiste enfant / adulte Aix · gouttières
 orthodontiques Aix · prix orthodontiste Aix · bilan 6–7 ans.
 
+## Hébergement
+
+GitHub Pages, depuis `robinmasini/desouches-orthodontie-aix`, branche `main`, racine
+du dépôt. Chaque `git push` redéploie le site.
+
+| Fichier | Rôle |
+|---|---|
+| `CNAME` | déclare le domaine à GitHub Pages — ne pas supprimer |
+| `.nojekyll` | désactive Jekyll, qui ignorerait `_partiels.html` (préfixe `_`) |
+
+DNS chez IONOS : l'apex et `www` portent les quatre A `185.199.108–111.153`.
+Certificat Let's Encrypt émis et renouvelé par GitHub.
+
+**GitHub Pages n'accepte aucun en-tête HTTP personnalisé.** Les protections que posait
+`vercel.json` sont donc perdues, sauf `Referrer-Policy`, reprise en `<meta>` dans
+l'accueil et dans le gabarit de `build.py`.
+
+| En-tête | Statut |
+|---|---|
+| `Referrer-Policy` | conservé via `<meta name="referrer">` |
+| `X-Content-Type-Options: nosniff` | perdu — aucun équivalent en HTML |
+| `X-Frame-Options: SAMEORIGIN` | perdu — expose au détournement de clic |
+| `Permissions-Policy` | perdu — aucun équivalent en HTML |
+
+Le site n'a ni formulaire, ni session, ni cookie : l'impact pratique est faible. Pour
+les rétablir il faudrait un intermédiaire qui réécrit les en-têtes (Cloudflare en proxy).
+
 ## Points d'attention
 
 - La photo du praticien fait 1 Mo. À convertir en WebP/AVIF et à décliner en plusieurs
@@ -145,8 +172,8 @@ orthodontiques Aix · prix orthodontiste Aix · bilan 6–7 ans.
   les auto-héberger.
 - Aucune image de patient ne doit être publiée sans autorisation écrite.
 - `site.css` et `site.js` sont appelés avec une empreinte de contenu (`?v=…`) calculée
-  par `build.py`. Vercel sert `/assets/` en `immutable` un an : sans elle, un visiteur
-  déjà venu garderait indéfiniment l'ancienne version. Ne pas retirer ce paramètre.
+  par `build.py` : sans elle, un visiteur déjà venu garderait l'ancienne version en
+  cache. Ne pas retirer ce paramètre.
 - Les CTA « Prendre rendez-vous » ne mènent plus à `rendez-vous.html` : ils défilent vers
   `#coordonnees`, le bloc adresse / téléphone / horaires du pied de page. La page existe
   toujours et reste au sitemap, mais plus rien n'y mène.
